@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Demo todo app (not production SaaS). Single Next.js + Payload 3 app.
+  Stage 1 database: SQLite via @payloadcms/db-sqlite and DATABASE_URL=file:./….db.
+  Auth: Payload native email/password on the users collection. Admin at /admin.
+  Env names: PAYLOAD_SECRET, DATABASE_URL (not DATABASE_URI).
+  Superpowers designs: docs/superpowers/specs/. Plans: docs/superpowers/plans/.
+  Product and later stages: docs/PRODUCT.md and docs/superpowers/ROADMAP.md.
+  Stage 1 change-id is bootstrap-payload-app. Do not include todos, tiers, OAuth, Mongo, or payments in Stage 1.
+  Main agent (Grok 4.6) decides; subagents research and implement.
+  Fetch Payload/Next docs with Context7 library /payloadcms/payload before inventing APIs.
+
+rules:
+  proposal:
+    - Include Why, What Changes, Non-goals, and Impact
+    - Name the Superpowers design path if one exists
+    - Name affected Payload collections and Next.js route groups
+  specs:
+    - Use RFC 2119 MUST/SHALL
+    - Every requirement needs at least one #### Scenario: with GIVEN/WHEN/THEN
+    - Specs describe observable behavior, not file lists
+  design:
+    - Record the database adapter decision and rejected alternatives
+    - Cite create-payload-app flags and env var names exactly
+  tasks:
+    - One independently testable deliverable per task
+    - Include verify steps (URLs, expected screens)
+    - Do not implement later roadmap stages
+
+operations:
+  apply:
+    guidance:
+      - Dispatch a subagent per task; main agent does not write Payload source
+      - Use Context7 /payloadcms/payload before changing payload.config.ts
+      - Stop after Stage 1 success criteria; do not start frontend auth or todos
+  archive:
+    guidance:
+      - Merge only after admin first-user login and the public Todo page are verified
+      - Keep the completion summary to what shipped vs the roadmap

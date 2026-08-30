@@ -1,0 +1,24 @@
+---
+description: Require a review before any git commit or GitHub push
+alwaysApply: true
+---
+
+# Review before commit
+
+Do not create a git commit or GitHub PR until a review is shown in this chat.
+
+## Gate
+
+1. Summarize files staged or about to be staged (no secrets: `.env`, `*.db`).
+2. Dispatch a reviewer subagent (code-reviewer, or Bugbot / Security Review if the user asked by name).
+3. Show the verdict: ship, fix then ship, or block.
+4. Only then commit, and only if the user asked for a commit.
+
+## Commit shape
+
+Follow the user's git commit protocol. Conventional commits. Do not use `--no-verify`, amend a pushed commit, or force-push `main`.
+
+```text
+❌ BAD: git commit immediately after writing files
+✅ GOOD: review summary → user asks to commit → stage → commit → git status
+```

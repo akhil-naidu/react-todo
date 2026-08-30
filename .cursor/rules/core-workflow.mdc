@@ -1,0 +1,22 @@
+---
+description: Dual Superpowers and OpenSpec workflow for every session
+alwaysApply: true
+---
+
+# Core workflow
+
+Superpowers is the process. OpenSpec is the living product spec.
+
+| Stage | Skill / command | Artifact |
+| --- | --- | --- |
+| Design | Superpowers brainstorming | `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` |
+| Change | `/opsx-propose` | `openspec/changes/<id>/{proposal,design,tasks,specs}/` |
+| Plan | Superpowers writing-plans | `docs/superpowers/plans/YYYY-MM-DD-<feature>.md` |
+| Execute | Superpowers subagent-driven-development | one task, one subagent |
+| Archive | `/opsx-archive` | `openspec/specs/` + `openspec/changes/archive/` |
+
+After a Superpowers design is approved, create or update the OpenSpec change. Do not treat Superpowers docs as long-term truth.
+
+One active change at a time. Current: `bootstrap-payload-app`. Later stages live only in `docs/superpowers/ROADMAP.md` until the previous stage is archived.
+
+Do not scaffold application source until the change is approved and a plan exists.

@@ -1,0 +1,15 @@
+---
+description: Superpowers design and plan file locations
+globs: docs/superpowers/**
+alwaysApply: false
+---
+
+# Superpowers docs
+
+- Designs: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
+- Plans: `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
+- Roadmap: `docs/superpowers/ROADMAP.md`
+
+Designs explain why and which approach won. Plans are bite-sized implementer tasks. OpenSpec `tasks.md` is the change checklist; do not copy a full Superpowers plan into `openspec/`.
+
+After a design is approved, keep the matching OpenSpec change in sync. After a plan is executed, archive the OpenSpec change — do not leave truth only in `docs/superpowers/`.

@@ -1,0 +1,30 @@
+---
+description: Update project rules and skills after a shipped stage or repeated mistake
+alwaysApply: true
+---
+
+# Self-improvement
+
+Before declaring a feature or stage done, decide whether rules or skills must change.
+
+Run this gate when any of these is true:
+
+1. An OpenSpec change is ready to archive, or a Superpowers plan is fully complete
+2. The human corrected the same class of mistake twice
+3. A reviewer flagged a systemic issue
+4. Folder layout, test runner, or database adapter changed
+
+## Procedure
+
+1. List conventions that would prevent the same mistake next time. If none, write `no rule updates` and stop.
+2. Prefer editing the most specific existing glob rule. Do not add a new always-apply rule.
+3. Workflow lessons go in `.cursor/skills/`. Product behavior goes in `openspec/specs/` via sync/archive.
+4. One concern per `.mdc`. Keep it under 50 lines. Include one bad and one good example.
+5. Show the proposed diff and wait for approval before committing.
+
+## Must not
+
+- Grow `AGENTS.md` into a changelog
+- Copy OpenSpec requirements into always-apply rules
+- Write a rule for a one-off
+- Put React style into always-apply (use `.agents/skills/vercel-react-best-practices` or a later glob rule)

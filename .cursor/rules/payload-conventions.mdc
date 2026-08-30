@@ -1,0 +1,24 @@
+---
+description: Payload CMS 3 conventions when editing payload config, collections, or admin routes
+alwaysApply: false
+---
+
+# Payload conventions
+
+Apply when working on Payload config, collections, or `(payload)` routes.
+
+- One Next.js app. Admin, API, and frontend share a process. No `apps/cms` split.
+- Create with `pnpx create-payload-app@latest -t blank --db sqlite`.
+- Env: `PAYLOAD_SECRET`, `DATABASE_URL` (SQLite `file:./<name>.db`).
+- Users: `auth: true`, `admin.user` is that collection's slug.
+- Admin URL is `/admin`. First empty DB shows create-first-user.
+- Query Context7 `/payloadcms/payload` before changing adapters or auth.
+- Gitignore `*.db`, `*.db-wal`, `*.db-shm`. Do not commit the SQLite file.
+
+```ts
+// ✅ GOOD
+db: sqliteAdapter({ client: { url: process.env.DATABASE_URL || '' } })
+
+// ❌ BAD
+db: mongooseAdapter({ url: process.env.DATABASE_URI }) // wrong env name; not Stage 1
+```

@@ -1,0 +1,24 @@
+---
+description: OpenSpec artifact format and validation
+globs: openspec/**
+alwaysApply: false
+---
+
+# OpenSpec files
+
+- Change ids are kebab-case and verb-led: `bootstrap-payload-app`, `add-todo-crud`.
+- Deltas use `## ADDED|MODIFIED|REMOVED|RENAMED Requirements`.
+- Every requirement has at least one `#### Scenario:` heading (four hashes).
+- New capabilities include `## Purpose` so archive can seed `openspec/specs/<capability>/spec.md`.
+- Validate with `npx @fission-ai/openspec@latest validate <change-id> --strict --no-interactive`.
+- Do not edit `openspec/specs/` during a change. Specs update on archive.
+
+```markdown
+### Requirement: Admin first user
+The system SHALL…
+
+#### Scenario: Empty users collection
+- GIVEN no users exist
+- WHEN a visitor opens /admin
+- THEN the create-first-user screen is shown
+```

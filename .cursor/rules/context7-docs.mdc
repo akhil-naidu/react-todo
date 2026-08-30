@@ -1,0 +1,20 @@
+---
+description: Fetch current library docs with Context7 for Payload, Next.js, React, OpenSpec, or other APIs
+alwaysApply: false
+---
+
+# Context7 docs
+
+When the task needs a library API, setup flag, adapter, or version pin, use Context7 instead of memory.
+
+1. `resolve-library-id` with the official name (`Payload CMS`, `Next.js`).
+2. Prefer `/payloadcms/payload` and `/vercel/next.js`.
+3. `query-docs` with one concept per call (SQLite adapter, users auth, create-payload-app).
+4. Copy env names and package names from the docs. Current Payload env is `DATABASE_URL`, not `DATABASE_URI`.
+
+If Context7 is unauthenticated, call `mcp_auth` on the Context7 server. Do not add a project `.cursor/mcp.json` copy while the user-level plugin works.
+
+```text
+❌ BAD: Invent sqliteAdapter options from memory
+✅ GOOD: query-docs /payloadcms/payload for sqliteAdapter, then write config
+```
